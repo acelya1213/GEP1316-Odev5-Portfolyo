@@ -1,0 +1,77 @@
+/* Renk paleti, yazı tipi ve kutu modeli */
+:root {
+  --background: #f6f8f5;
+  --text: #22352d;
+  --accent: #194d41;
+  --border: #cddbd1;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+.container { width: min(1060px, 90%); margin: 0 auto; }
+header { background: #fff; border-bottom: 1px solid var(--border); }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 15px; }
+.brand { font-size: 25px; font-weight: bold; text-decoration: none; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 22px; }
+a { color: var(--accent); }
+.nav-links a { font-weight: bold; text-decoration: none; }
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 44px;
+  padding: 62px 0 38px;
+}
+.eyebrow, .category { font-size: 12px; font-weight: bold; letter-spacing: 1.4px; color: var(--accent); }
+h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.12; margin: 12px 0 20px; }
+h2 { font-size: 27px; margin: 0 0 16px; }
+h3 { font-size: 19px; line-height: 1.35; margin: 8px 0; }
+.hero p { max-width: 540px; }
+.profile-image { width: 100%; height: auto; border-radius: 24px; }
+button, .button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+section { padding: 30px 0; scroll-margin-top: 20px; }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.tags li { border: 1px solid var(--border); background: #fff; border-radius: 30px; padding: 7px 15px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card { background: white; border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+.card a { font-weight: bold; }
+form { max-width: 600px; display: flex; flex-direction: column; gap: 8px; }
+label { font-weight: bold; }
+input, textarea { width: 100%; border: 1px solid #74897e; border-radius: 8px; padding: 12px; font: inherit; background: #fff; color: var(--text); }
+form button { align-self: flex-start; margin-top: 8px; }
+#form-durum { min-height: 1.5em; margin: 0; }
+footer { background: #e6ede7; padding: 25px 0; margin-top: 30px; }
+.skip-link { position: absolute; left: 10px; top: -100px; background: white; color: var(--accent); padding: 10px; z-index: 5; }
+.skip-link:focus { top: 10px; }
+/* Telefon uyumluluğu */
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding-top: 30px; gap: 20px; }
+  .profile-image { width: 100%; max-width: 360px; }
+  .cards { grid-template-columns: 1fr; }
+  .nav { flex-direction: column; align-items: flex-start; }
+  .nav-links { gap: 14px; }
+}
+  .nav-links { gap: 14px; }
+}
+
+:focus-visible {
+  outline: 3px solid #194d41;
+  outline-offset: 4px;
+}
